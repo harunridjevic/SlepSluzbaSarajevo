@@ -5,7 +5,7 @@ const pricingPackages = [
   {
     title: "Transport putničkih vozila",
     price: "Cijena zavisi prema relaciji i intervenciji ",
-    description: Sarajevo i teritorija BiH
+    description: "Sarajevo i teritorija BiH",
     features: [
       "Brz dolazak na lokaciju (20-30 min)",
       "Stručan i ljubazan tim",
