@@ -36,12 +36,17 @@ export default function Hero() {
     <section className="bg-yellow-500 dark:bg-gray-800 text-black py-20 px-6">
       <div className="container mx-auto flex flex-col md:flex-row items-center justify-between">
         <div className="md:w-1/2 mb-10 md:mb-0">
-          <h1 className="text-3xl md:text-4xl font-bold mb-4">Šlep Služba Sarajevo 062 223 225</h1>
+          <h1 className="text-3xl md:text-4xl font-bold mb-4">
+  Šlep Služba Sarajevo{" "}
+  <span className="text-[#991B1B] font-extrabold">
+    062 223 225
+  </span>
+</h1>
           <p className="text-xl mb-6">
             <div className="flex flex-col">
   <p>Prosječno vrijeme dolaska 30 min</p>
   <p className="text-sm text-gray-500">
-    Zavisi od trenutne raspoloživosti
+    Vrijeme dolaska zavisi od saobaćaja, trenutne lokacije i dostupnosti vozila 
   </p>
 </div>
             Pouzdan transport u Sarajevu i širom Bosne i Hercegovine!
