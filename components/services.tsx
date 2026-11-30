@@ -10,7 +10,7 @@ const usluge = [
   {
     icon: Car,
     title: "Pomoć na putu",
-    description: "Brza pomoć za kvarove, probušene gume i druge hitne situacije.",
+    description: "Brza pomoć za kvarove, probušene gume i druge hitne situacije, prevoz blokiranih vozila",
   },
   {
     icon: Help,
@@ -20,7 +20,7 @@ const usluge = [
   {
     icon: Cog,
     title: "Specijalni transporti",
-    description: "Specijalan transport radnih mašina, viljuškara, kamiona i ostalih tereta do 8 tona.",
+    description: "Specijalan transport radnih mašina, viljuškara, kamiona i ostalih tereta do 6 tona.",
   }
 ]
 
