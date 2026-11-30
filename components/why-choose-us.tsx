@@ -6,8 +6,7 @@ const reasons = [
   "Najsavremenija vučna oprema za sigurnu i efikasnu uslugu",
   "Konkurentne i transparentne cijene bez skrivenih naknada",
   "Munjevito vreme odziva kako biste smanjili vaše čekanje",
-  "Potpuno osiguran i licenciran za vaše usluge šlepanja",
-  "Ekološki prihvatljive prakse za smanjenje našeg uticaja na životnu sredinu",
+  "Osiuranje tereta do 100.000KM",
   "Ljubazno osoblje posvećeno zadovoljstvu kupaca",
   "Sveobuhvatan asortiman usluga za sve vaše potrebe",
 ];
