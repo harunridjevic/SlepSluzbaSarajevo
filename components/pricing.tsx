@@ -3,34 +3,32 @@ import { Check } from "lucide-react";
 
 const pricingPackages = [
   {
-    title: "Transport vozila",
-    price: "70 KM",
-    description: "Sarajevo i okolica",
+    title: "Transport putničkih vozila",
+    price: "Cijena zavisi prema relaciji i intervenciji ",
+    description: Sarajevo i teritorija BiH
     features: [
-      "Šlepanje do 10km",
-      "Brz dolazak na lokaciju",
+      "Brz dolazak na lokaciju (20-30 min)",
       "Stručan i ljubazan tim",
       "Sigurna i pouzdana usluga",
     ],
   },
   {
-    title: "Transport vozila preko 10km",
+    title: "Transport teretnih vozila",
     price: "Cijena po dogovoru",
     description: "Cijena zavisi od tipa vozila i udaljenosti.",
     features: [
       "Šlepanje na veće udaljenosti",
       "Korištenje moderne i pouzdane opreme",
-      "Transparentne cijene bez skrivenih troškova",
+      "Transparentne cijene bez skrivenih troškova mogućnost plaćanja (VIRMAN) za pravna lica",
       
     ],
   },
   {
     title: "Druge usluge transporta",
     price: "Cijena po dogovoru.",
-    description: "Usluga transporta radnih masina, viljuskara, kamiona i ostalih terata 2.5T do 8T po dogovoru!",
+    description: "Usluga transporta radnih masina, viljuskara, kamiona i ostalih terata 2.5T do 6T po dogovoru!",
     features: [
       "Siguran transport teške opreme",
-      "Prioritetna obrada i podrška",
       "Usluga prilagođena vašim potrebama",
     ],
   },
