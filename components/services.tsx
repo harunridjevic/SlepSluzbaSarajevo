@@ -26,16 +26,16 @@ const usluge = [
 
 export default function Usluge() {
   return (
-    <section id="services" className="py-20 px-6 bg-black dark:bg-gray-900 ">
+    <section id="services" className="py-20 px-6 bg-black dark:bg-zinc-950">
       <div className="container mx-auto">
-        <h2 className="text-3xl font-bold text-center mb-12 text-white dark:text-white">Naše sveobuhvatne usluge</h2>
+        <h2 className="text-3xl font-bold text-center mb-12 text-white">Naše sveobuhvatne usluge</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {usluge.map((usluga, index) => (
-            <Card key={index} className="transition-all duration-300 hover:shadow-lg hover:-translate-y-1 bg-black dark:bg-gray-800 text-white dark:text-gray-100">
+            <Card key={index} className="transition-all duration-300 hover:shadow-lg hover:-translate-y-1 bg-zinc-900 dark:bg-zinc-900 border-zinc-800 dark:border-zinc-800 text-white">
               <CardHeader>
-                <usluga.icon className="w-12 h-12 text-white dark:text-blue-400 mb-4" />
-                <CardTitle>{usluga.title}</CardTitle>
-                <CardDescription>{usluga.description}</CardDescription>
+                <usluga.icon className="w-12 h-12 text-yellow-500 mb-4" />
+                <CardTitle className="text-white">{usluga.title}</CardTitle>
+                <CardDescription className="text-zinc-400">{usluga.description}</CardDescription>
               </CardHeader>
             </Card>
           ))}

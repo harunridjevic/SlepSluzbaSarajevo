@@ -35,14 +35,14 @@ const cestoPostavljanaPitanja = [
 
 export default function FAQ() {
   return (
-    <section className="py-20 px-6 bg-blue-50">
+    <section className="py-20 px-6 bg-zinc-900 dark:bg-zinc-950">
       <div className="container mx-auto max-w-3xl">
-        <h2 className="text-3xl font-bold text-center mb-12 text-blue-800">Često postavljana pitanja</h2>
+        <h2 className="text-3xl font-bold text-center mb-12 text-yellow-500">Često postavljana pitanja</h2>
         <Accordion type="single" collapsible className="w-full">
           {cestoPostavljanaPitanja.map((faq, index) => (
-            <AccordionItem key={index} value={`item-${index}`}>
-              <AccordionTrigger>{faq.question}</AccordionTrigger>
-              <AccordionContent>{faq.answer}</AccordionContent>
+            <AccordionItem key={index} value={`item-${index}`} className="border-zinc-700">
+              <AccordionTrigger className="text-white hover:text-yellow-400">{faq.question}</AccordionTrigger>
+              <AccordionContent className="text-zinc-300">{faq.answer}</AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>

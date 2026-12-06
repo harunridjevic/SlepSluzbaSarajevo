@@ -11,6 +11,7 @@ const Services = dynamic(() => import("../components/services"));
 const WhyChooseUs = dynamic(() => import("../components/why-choose-us"));
 const Gallery = dynamic(() => import("../components/gallery"));
 const Pricing = dynamic(() => import("../components/pricing"));
+const Calculator = dynamic(() => import("../components/calculator"));
 const FAQ = dynamic(() => import("../components/faq"));
 const ContactForm = dynamic(() => import("../components/contact-form"));
 const Footer = dynamic(() => import("../components/footer"));
@@ -69,13 +70,14 @@ export default function Home() {
         />
       </Head>
 
-      <div className="min-h-screen bg-blue-50">
+      <div className="min-h-screen bg-white dark:bg-zinc-950">
         <Header />
         <main>
           <Hero />
           <Services />
           <WhyChooseUs />
           <Pricing />
+          <Calculator />
           <Gallery />
           <ContactForm />
         </main>

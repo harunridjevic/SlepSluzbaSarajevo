@@ -33,28 +33,33 @@ export default function Hero() {
   const closeModal = () => setIsModalOpen(false);
 
   return (
-    <section className="bg-yellow-500 dark:bg-gray-800 text-black py-20 px-6">
+    <section className="bg-yellow-500 dark:bg-zinc-800 text-black dark:text-white py-20 px-6">
       <div className="container mx-auto flex flex-col md:flex-row items-center justify-between">
         <div className="md:w-1/2 mb-10 md:mb-0">
           <h1 className="text-3xl md:text-4xl font-bold mb-4">
-  Šlep Služba Sarajevo{" "}
-  <span className="text-[#991B1B] font-extrabold">
-    062 223 225
-  </span>
-</h1>
-          <p className="text-xl mb-6">
-            <div className="flex flex-col">
-  <p>Prosječno vrijeme dolaska 30 min</p>
-  <p className="text-sm text-gray-500">
-    Vrijeme dolaska zavisi od saobaćaja, trenutne lokacije i dostupnosti vozila 
-  </p>
-</div>
+            Šlep Služba Sarajevo{" "}
+            <span className="text-[#991B1B] dark:text-red-400 font-extrabold">
+              062 223 225
+            </span>
+          </h1>
+
+          {/* Arrival time badge */}
+          <div className="inline-flex flex-col mb-5 bg-black/10 dark:bg-white/10 rounded-xl px-4 py-3">
+            <span className="text-lg font-bold text-black dark:text-white">
+              ⏱ Prosječno vrijeme dolaska 30 min
+            </span>
+            <span className="text-xs mt-0.5 text-black/60 dark:text-white/60">
+              Zavisi od saobraćaja, lokacije i dostupnosti vozila
+            </span>
+          </div>
+
+          <p className="text-xl mb-6 text-black dark:text-white">
             Pouzdan transport u Sarajevu i širom Bosne i Hercegovine!
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Button
               size="lg"
-              className="bg-white dark:bg-blue-500 text-black dark:text-white hover:bg-blue-100 dark:hover:bg-blue-600"
+              className="bg-white dark:bg-zinc-900 text-black dark:text-white hover:bg-yellow-100 dark:hover:bg-zinc-800"
               onClick={openModal}
             >
               <PhoneCall className="mr-2" />
@@ -93,7 +98,7 @@ export default function Hero() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.8, opacity: 0 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg max-w-sm w-full relative"
+              className="bg-white dark:bg-zinc-900 p-8 rounded-lg shadow-lg max-w-sm w-full relative"
             >
               <div className="hidden sm:block">
                 <button

@@ -13,7 +13,7 @@ const reasons = [
 
 export default function WhyChooseUs() {
   return (
-    <section id="why-choose-us" className="py-20 px-6 bg-yellow-500 dark:bg-gray-800">
+    <section id="why-choose-us" className="py-20 px-6 bg-yellow-500 dark:bg-zinc-800">
       <div className="container mx-auto">
         <h2 className="text-3xl font-bold text-center mb-12 text-black dark:text-white">Zašto izabrati nas?</h2>
         <div className="flex flex-col md:flex-row items-center justify-center md:justify-between">
@@ -31,7 +31,7 @@ export default function WhyChooseUs() {
               {reasons.map((reason, index) => (
                 <li key={index} className={`flex items-center h-16 ${index === 0 ? 'mt-3.5' : ''}`}>
                   <CheckCircle className="text-green-500 dark:text-green-400 mr-2 flex-shrink-0" />
-                  <span className="flex-1 text-gray-900 dark:text-gray-200">{reason}</span>
+                  <span className="flex-1 text-gray-900 dark:text-zinc-100">{reason}</span>
                 </li>
               ))}
             </ul>

@@ -39,9 +39,9 @@ export default function Gallery() {
     setCurrentImage((prev) => (prev - 1 + images.length) % images.length);
 
   return (
-    <section className="pt-20 pb-20 px-6 bg-yellow-500 dark:bg-gray-800">
+    <section className="pt-20 pb-20 px-6 bg-black dark:bg-zinc-950">
       <div className="container mx-auto">
-        <h2 className="text-3xl font-bold text-center mb-12 text-black dark:text-white">Galerija</h2>
+        <h2 className="text-3xl font-bold text-center mb-12 text-yellow-500 dark:text-white">Galerija</h2>
         
         {/* Image Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -61,7 +61,7 @@ export default function Gallery() {
 
         {/* Modal for Viewing Images */}
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-          <DialogContent className="max-w-3xl p-5 bg-white dark:bg-gray-800">
+          <DialogContent className="max-w-3xl p-5 bg-white dark:bg-zinc-900 border-zinc-800">
             <div className="relative mt-5">
               <Image
                 src={images[currentImage].src}

@@ -89,13 +89,13 @@ export default function KontaktForma() {
   );
 
   return (
-    <section id="contact" className="py-20 px-6 bg-black dark:bg-gray-900">
+    <section id="contact" className="py-20 px-6 bg-yellow-500 dark:bg-zinc-800">
       <div className="container mx-auto max-w-2xl">
-        <h2 className="text-3xl font-bold text-center mb-8 text-yellow-500 dark:text-white">Kontaktirajte nas</h2>
+        <h2 className="text-3xl font-bold text-center mb-8 text-black dark:text-white">Kontaktirajte nas</h2>
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label htmlFor="name" className="block mb-2 text-sm font-medium text-white dark:text-gray-300">
+              <label htmlFor="name" className="block mb-2 text-sm font-medium text-black dark:text-zinc-300">
                 Ime
               </label>
               <Input
@@ -105,11 +105,11 @@ export default function KontaktForma() {
                 value={formData.name}
                 onChange={handleChange}
                 required
-                className="dark:bg-gray-700 dark:text-white dark:border-gray-600"
+                className="bg-white border-zinc-300 text-zinc-900 placeholder:text-zinc-400 dark:bg-zinc-700 dark:border-zinc-600 dark:text-white dark:placeholder:text-zinc-400"
               />
             </div>
             <div>
-              <label htmlFor="email" className="block mb-2 text-sm font-medium text-white dark:text-gray-300">
+              <label htmlFor="email" className="block mb-2 text-sm font-medium text-black dark:text-zinc-300">
                 Email
               </label>
               <Input
@@ -119,12 +119,12 @@ export default function KontaktForma() {
                 value={formData.email}
                 onChange={handleChange}
                 required
-                className="dark:bg-gray-700 dark:text-white dark:border-gray-600"
+                className="bg-white border-zinc-300 text-zinc-900 placeholder:text-zinc-400 dark:bg-zinc-700 dark:border-zinc-600 dark:text-white dark:placeholder:text-zinc-400"
               />
             </div>
           </div>
           <div>
-            <label htmlFor="phone" className="block mb-2 text-sm font-medium text-white dark:text-gray-300">
+            <label htmlFor="phone" className="block mb-2 text-sm font-medium text-black dark:text-zinc-300">
               Telefon
             </label>
             <Input
@@ -134,27 +134,27 @@ export default function KontaktForma() {
               value={formData.phone}
               onChange={handleChange}
               required
-              className="dark:bg-gray-700 dark:text-white dark:border-gray-600"
+              className="bg-white border-zinc-300 text-zinc-900 placeholder:text-zinc-400 dark:bg-zinc-700 dark:border-zinc-600 dark:text-white dark:placeholder:text-zinc-400"
             />
           </div>
           <div>
-            <label htmlFor="serviceType" className="block mb-2 text-sm font-medium text-white dark:text-gray-300">
+            <label htmlFor="serviceType" className="block mb-2 text-sm font-medium text-black dark:text-zinc-300">
               Vrsta usluge
             </label>
             <Select onValueChange={handleSelectChange} name="serviceType">
-              <SelectTrigger className="dark:bg-gray-800 dark:border-gray-600">
+              <SelectTrigger className="bg-white border-zinc-300 text-zinc-900 dark:bg-zinc-700 dark:border-zinc-600 dark:text-white">
                 <SelectValue placeholder="Izaberite uslugu" />
               </SelectTrigger>
-              <SelectContent className="dark:bg-gray-800 dark:border-gray-600">
-                <SelectItem value="vuca">Vuča</SelectItem>
-                <SelectItem value="pomoc-na-cesti">Pomoć na cesti</SelectItem>
-                <SelectItem value="izvlacenje-vozila">Izvlačenje vozila</SelectItem>
-                <SelectItem value="other">Ostalo</SelectItem>
+              <SelectContent className="bg-white border-zinc-200 text-zinc-900 dark:bg-zinc-700 dark:border-zinc-600 dark:text-white">
+                <SelectItem value="vuca" className="text-zinc-900 focus:bg-yellow-50 focus:text-yellow-700 dark:text-white dark:focus:bg-zinc-600 dark:focus:text-yellow-400">Vuča</SelectItem>
+                <SelectItem value="pomoc-na-cesti" className="text-zinc-900 focus:bg-yellow-50 focus:text-yellow-700 dark:text-white dark:focus:bg-zinc-600 dark:focus:text-yellow-400">Pomoć na cesti</SelectItem>
+                <SelectItem value="izvlacenje-vozila" className="text-zinc-900 focus:bg-yellow-50 focus:text-yellow-700 dark:text-white dark:focus:bg-zinc-600 dark:focus:text-yellow-400">Izvlačenje vozila</SelectItem>
+                <SelectItem value="other" className="text-zinc-900 focus:bg-yellow-50 focus:text-yellow-700 dark:text-white dark:focus:bg-zinc-600 dark:focus:text-yellow-400">Ostalo</SelectItem>
               </SelectContent>
             </Select>
           </div>
           <div>
-            <label htmlFor="message" className="block mb-2 text-sm font-medium text-white dark:text-gray-300">
+            <label htmlFor="message" className="block mb-2 text-sm font-medium text-black dark:text-zinc-300">
               Poruka
             </label>
             <Textarea
@@ -163,10 +163,10 @@ export default function KontaktForma() {
               value={formData.message}
               onChange={handleChange}
               required
-              className="dark:bg-gray-700 dark:text-white dark:border-gray-600"
+              className="bg-white border-zinc-300 text-zinc-900 placeholder:text-zinc-400 dark:bg-zinc-700 dark:border-zinc-600 dark:text-white dark:placeholder:text-zinc-400"
             />
           </div>
-          <Button type="submit" className="w-full bg-yellow-500 text-black hover:bg-yellow-300 dark:bg-blue-700 dark:hover:bg-blue-600">
+          <Button type="submit" className="w-full bg-black text-yellow-400 hover:bg-zinc-800 dark:bg-yellow-500 dark:text-black dark:hover:bg-yellow-400">
             {buttonStatus}
           </Button>
         </form>
