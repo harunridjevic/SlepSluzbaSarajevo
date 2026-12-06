@@ -73,8 +73,8 @@ export const siteConfig = {
     sarajevoCoords: [43.8563, 18.4131] as [number, number],
 
     /** Telefon / Phone */
-    phone: "062 299 802",
-    phoneHref: "tel:+38762299802",
+    phone: "062 223 225",
+    phoneHref: "tel:+38762223225",
   },
 
   content: {
