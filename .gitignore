@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# agents workflow artifacts
+.agents/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
