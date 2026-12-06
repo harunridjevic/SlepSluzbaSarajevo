@@ -18,7 +18,7 @@ export default function MapView({ originCoords, destCoords, routeGeometry }: Pro
   const mapRef       = useRef<L.Map | null>(null);
   const layerRef     = useRef<L.LayerGroup | null>(null);
 
-  // Initialise once — but WAIT until the container is actually visible and
+  // Initialise once - but WAIT until the container is actually visible and
   // has a real size. The intro animation keeps the page hidden for ~1s at
   // load; Leaflet initialised inside a 0×0 container renders gray tiles.
   useEffect(() => {
@@ -32,7 +32,7 @@ export default function MapView({ originCoords, destCoords, routeGeometry }: Pro
       if (cancelled) return;
       const rect = container!.getBoundingClientRect();
       if (rect.width < 50 || rect.height < 50) {
-        // container still hidden — check again on the next frame
+        // container still hidden - check again on the next frame
         raf = requestAnimationFrame(initWhenVisible);
         return;
       }

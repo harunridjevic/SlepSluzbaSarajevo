@@ -14,7 +14,7 @@ export async function GET(req: Request) {
   // 🔥 5-second cooldown to prevent Next.js spam
   const cookie = req.headers.get("cookie");
   if (cookie?.includes("cooldown=true")) {
-    console.log("⚠️ Skipping — Next.js duplicate detected (cooldown)");
+    console.log("⚠️ Skipping - Next.js duplicate detected (cooldown)");
     console.log("======================================");
     return NextResponse.json({ skipped: true });
   }
@@ -56,9 +56,9 @@ export async function GET(req: Request) {
     console.log("📨 Brevo Response JSON:", brevoJson);
 
     if (brevoRes.ok) {
-      console.log("✅ SUCCESS — Email accepted by Brevo.");
+      console.log("✅ SUCCESS - Email accepted by Brevo.");
     } else {
-      console.log("❌ ERROR — Brevo rejected the email.");
+      console.log("❌ ERROR - Brevo rejected the email.");
     }
 
     console.log("======================================");

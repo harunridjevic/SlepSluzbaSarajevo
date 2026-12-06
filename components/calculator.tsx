@@ -8,13 +8,13 @@ import {
   type VehicleId,
 } from "@/lib/siteConfig";
 
-// Leaflet map — no SSR
+// Leaflet map - no SSR
 const MapView = dynamic(() => import("./MapView"), { ssr: false });
 
 // ─── Pricing (all values live in lib/siteConfig.ts) ───────────────────────────
 // Način računanja: / Charging mode:
-//   'one-way'   — polazište → odredište (+ dolazak iz Sarajeva ako je uključen)
-//   'round-trip' — kompletan put kamiona (uključuje povratak)
+//   'one-way'   - polazište → odredište (+ dolazak iz Sarajeva ako je uključen)
+//   'round-trip' - kompletan put kamiona (uključuje povratak)
 
 type VehicleCategory = VehicleId;
 
@@ -186,7 +186,7 @@ async function getOsrmRoute(
     if (data.code !== "Ok" || !data.routes?.[0]) return null;
     const route: OsrmRoute = data.routes[0];
     const distanceKm = Math.round(route.distance / 1000);
-    // geometry coordinates are [lng, lat] — convert to [lat, lng] for Leaflet
+    // geometry coordinates are [lng, lat] - convert to [lat, lng] for Leaflet
     const geometry = route.geometry.coordinates.map(
       ([lng, lat]) => [lat, lng] as [number, number]
     );
@@ -408,7 +408,7 @@ function DetailedCalculator() {
         {loading ? "Računam rutu..." : "Izračunajte"}
       </button>
 
-      {/* Map — always shown, populates when coords are available */}
+      {/* Map - always shown, populates when coords are available */}
       <MapView
         originCoords={origin?.coords ?? null}
         destCoords={dest?.coords ?? null}

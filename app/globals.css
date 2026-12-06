@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* ============================================================
-   LEAFLET MAPA — drži z-index mape ispod navbara
+   LEAFLET MAPA - drži z-index mape ispod navbara
    Leafletovi unutrašnji slojevi koriste z-index do 1000 i
    prekrili bi sticky header. Ovo ograničava cijelu mapu.
    ============================================================ */
@@ -12,7 +12,7 @@
 }
 
 /* ============================================================
-   GLOBAL THEME — edit here to change colours site-wide
+   GLOBAL THEME - edit here to change colours site-wide
    ============================================================
    Light mode uses a white/yellow/black palette.
    Dark mode uses a near-black/dark-grey/yellow palette.
@@ -20,20 +20,20 @@
    ============================================================ */
 :root {
   /* Brand colours */
-  --color-yellow:        #EAB308; /* yellow-500  — primary accent */
-  --color-yellow-light:  #FDE047; /* yellow-300  — hover state   */
-  --color-yellow-dark:   #CA8A04; /* yellow-600  — darker accent */
-  --color-black:         #0A0A0A; /* near-black  — primary dark  */
+  --color-yellow:        #EAB308; /* yellow-500  - primary accent */
+  --color-yellow-light:  #FDE047; /* yellow-300  - hover state   */
+  --color-yellow-dark:   #CA8A04; /* yellow-600  - darker accent */
+  --color-black:         #0A0A0A; /* near-black  - primary dark  */
   --color-white:         #FFFFFF;
 
-  /* Surface colours — light mode */
+  /* Surface colours - light mode */
   --color-bg:            #FFFFFF;
   --color-bg-alt:        #F9F9F9; /* very light grey for alternating sections */
   --color-surface:       #FFFFFF;
   --color-surface-alt:   #F3F3F3;
   --color-border:        #E5E5E5;
 
-  /* Text colours — light mode */
+  /* Text colours - light mode */
   --color-text:          #0A0A0A;
   --color-text-muted:    #6B7280;
   --color-text-on-dark:  #FFFFFF;
@@ -76,14 +76,14 @@
 }
 
 .dark {
-  /* Surface colours — dark mode */
+  /* Surface colours - dark mode */
   --color-bg:            #111111;
   --color-bg-alt:        #1A1A1A;
   --color-surface:       #1C1C1C;
   --color-surface-alt:   #252525;
   --color-border:        #333333;
 
-  /* Text colours — dark mode */
+  /* Text colours - dark mode */
   --color-text:          #F5F5F5;
   --color-text-muted:    #9CA3AF;
   --color-text-on-dark:  #F5F5F5;

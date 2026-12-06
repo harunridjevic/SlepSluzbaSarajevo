@@ -5,11 +5,11 @@
 // This is the ONLY file where the site owner changes pricing, texts and colors.
 //
 // Blokovi / Blocks:
-//   pricing  — cijene po vozilu, način računanja kilometraže, dolazak iz Sarajeva
+//   pricing  - cijene po vozilu, način računanja kilometraže, dolazak iz Sarajeva
 //              (per-vehicle rates, distance charging mode, arrival from Sarajevo)
-//   content  — bosanski tekstovi (natpisi, napomene, disclaimer)
+//   content  - bosanski tekstovi (natpisi, napomene, disclaimer)
 //              (Bosnian texts: captions, notes, disclaimer)
-//   colors   — boje sajta (site colors)
+//   colors   - boje sajta (site colors)
 //
 // Nakon izmjene pokrenite `npm run build` i objavite novu verziju.
 // After editing, run `npm run build` and redeploy.
@@ -31,16 +31,16 @@ export type VehicleId = "putnicko" | "teretno-mali" | "teretno-veliki";
 export const siteConfig = {
   pricing: {
     /**
-     * 'one-way'   — kilometraža se računa samo u jednom smjeru (polazište → odredište)
-     * 'round-trip' — kilometraža se računa u oba smjera (uključuje povratak kamiona)
+     * 'one-way'   - kilometraža se računa samo u jednom smjeru (polazište → odredište)
+     * 'round-trip' - kilometraža se računa u oba smjera (uključuje povratak kamiona)
      * Distance is charged one-way only, or in both directions (round trip).
      */
     distanceMode: "one-way" as DistanceMode,
 
     /**
      * Dolazak kamiona iz Sarajeva do polazišta / Truck dispatch from Sarajevo:
-     * enabled   — naplaćuje se km Sarajevo → polazište + fiksna naknada (flatFeeKm)
-     * flatFeeKm — fiksna naknada za dolazak (KM) / flat dispatch fee in KM
+     * enabled   - naplaćuje se km Sarajevo → polazište + fiksna naknada (flatFeeKm)
+     * flatFeeKm - fiksna naknada za dolazak (KM) / flat dispatch fee in KM
      */
     arrivalFromSarajevo: {
       enabled: true,

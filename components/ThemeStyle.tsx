@@ -60,9 +60,9 @@ const delta: Rgb = [
 ];
 
 // Nijanse: 500 = accent, 300/600 polaze od accentLight/accentDark,
-// ostale od Tailwind zadanih — sve pomjerene za istu razliku (delta).
+// ostale od Tailwind zadanih - sve pomjerene za istu razliku (delta).
 // Shades: 500 = accent; 300/600 start from accentLight/accentDark; the rest
-// from the Tailwind defaults — all shifted by the same accent delta.
+// from the Tailwind defaults - all shifted by the same accent delta.
 const shade = {
   50: toHex(shift(hexToRgb(TW[50]), delta)),
   100: toHex(shift(hexToRgb(TW[100]), delta)),

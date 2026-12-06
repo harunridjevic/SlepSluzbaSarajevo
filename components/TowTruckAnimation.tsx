@@ -29,7 +29,7 @@ const TowTruckAnimation = ({ subText = siteConfig.content.towTruckSubText }: Tow
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5 }}
         >
-          {/* Truck — exact original: x 100%→-100%, duration 1s linear, w-76 h-24 */}
+          {/* Truck - exact original: x 100%→-100%, duration 1s linear, w-76 h-24 */}
           <motion.div
             initial={{ x: "100%" }}
             animate={{ x: "-100%" }}
@@ -44,7 +44,7 @@ const TowTruckAnimation = ({ subText = siteConfig.content.towTruckSubText }: Tow
             />
           </motion.div>
 
-          {/* Optional static text — rendered below the truck */}
+          {/* Optional static text - rendered below the truck */}
           {hasText && (
             <div className="absolute" style={{ top: "calc(50% + 72px)" }}>
               <p
