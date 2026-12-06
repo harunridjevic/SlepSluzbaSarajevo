@@ -3,6 +3,15 @@
 @tailwind utilities;
 
 /* ============================================================
+   LEAFLET MAPA — drži z-index mape ispod navbara
+   Leafletovi unutrašnji slojevi koriste z-index do 1000 i
+   prekrili bi sticky header. Ovo ograničava cijelu mapu.
+   ============================================================ */
+.leaflet-container {
+  z-index: 0; /* creates a stacking context, caps all inner panes */
+}
+
+/* ============================================================
    GLOBAL THEME — edit here to change colours site-wide
    ============================================================
    Light mode uses a white/yellow/black palette.

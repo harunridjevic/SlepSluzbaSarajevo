@@ -34,7 +34,7 @@ export default function Header() {
   const closeModal = () => setIsModalOpen(false);
 
   return (
-    <header className="bg-black dark:bg-zinc-950 text-white py-3 px-4 md:px-8 sticky top-0 z-20 shadow-xl shadow-yellow-500/30 dark:shadow-yellow-500/10">
+    <header className="bg-black dark:bg-zinc-950 text-white py-3 px-4 md:px-8 sticky top-0 z-[1000] shadow-xl shadow-yellow-500/30 dark:shadow-yellow-500/10">
       <div className="container mx-auto flex justify-between items-center">
         <Link href="/" className="flex items-center space-x-3">
                     <Image 
