@@ -4,6 +4,8 @@
 // so this file never runs on the server.
 
 import { useEffect, useRef } from "react";
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
 
 interface Props {
   originCoords:  [number, number] | null; // [lat, lng]
@@ -11,41 +13,31 @@ interface Props {
   routeGeometry: [number, number][] | null;
 }
 
-// Inject Leaflet CSS once via a <link> tag so Turbopack can't swallow it
-function ensureLeafletCss() {
-  const id = "leaflet-css";
-  if (document.getElementById(id)) return;
-  const link = document.createElement("link");
-  link.id   = id;
-  link.rel  = "stylesheet";
-  link.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
-  document.head.appendChild(link);
-}
-
 export default function MapView({ originCoords, destCoords, routeGeometry }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const mapRef       = useRef<any>(null);
-  const layerRef     = useRef<any>(null);
+  const mapRef       = useRef<L.Map | null>(null);
+  const layerRef     = useRef<L.LayerGroup | null>(null);
 
-  // Initialise once
+  // Initialise once — but WAIT until the container is actually visible and
+  // has a real size. The intro animation keeps the page hidden for ~1s at
+  // load; Leaflet initialised inside a 0×0 container renders gray tiles.
   useEffect(() => {
-    if (!containerRef.current || mapRef.current) return;
+    const container = containerRef.current;
+    if (!container || mapRef.current) return;
 
-    ensureLeafletCss();
+    let cancelled = false;
+    let raf = 0;
 
-    // Dynamic import so the module is never evaluated server-side
-    import("leaflet").then((L) => {
-      if (!containerRef.current || mapRef.current) return;
+    function initWhenVisible() {
+      if (cancelled) return;
+      const rect = container!.getBoundingClientRect();
+      if (rect.width < 50 || rect.height < 50) {
+        // container still hidden — check again on the next frame
+        raf = requestAnimationFrame(initWhenVisible);
+        return;
+      }
 
-      // Fix default marker icon URLs
-      delete (L.Icon.Default.prototype as any)._getIconUrl;
-      L.Icon.Default.mergeOptions({
-        iconUrl:       "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
-        iconRetinaUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
-        shadowUrl:     "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
-      });
-
-      const map = L.map(containerRef.current!, {
+      const map = L.map(container!, {
         center:      [43.85, 17.5],
         zoom:        7,
         zoomControl: true,
@@ -57,24 +49,31 @@ export default function MapView({ originCoords, destCoords, routeGeometry }: Pro
       }).addTo(map);
 
       layerRef.current = L.layerGroup().addTo(map);
-      mapRef.current   = { map, L };
+      mapRef.current   = map;
 
-      // Give the browser a frame to finish layout, then fix tile rendering
-      setTimeout(() => map.invalidateSize(), 100);
-    });
+      // Keep the map correct whenever the container size changes
+      // (intro reveal, tab switches, window resize…)
+      const ro = new ResizeObserver(() => map.invalidateSize());
+      ro.observe(container!);
+
+      // one last safety call after layout settles
+      setTimeout(() => map.invalidateSize(), 50);
+    }
+
+    raf = requestAnimationFrame(initWhenVisible);
 
     return () => {
-      if (mapRef.current?.map) {
-        mapRef.current.map.remove();
-        mapRef.current = null;
-      }
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      mapRef.current?.remove();
+      mapRef.current = null;
+      layerRef.current = null;
     };
   }, []);
 
   // Update markers + route on prop changes
   useEffect(() => {
-    if (!mapRef.current) return;
-    const { map, L } = mapRef.current;
+    const map = mapRef.current;
     const layer = layerRef.current;
     if (!map || !layer) return;
 
