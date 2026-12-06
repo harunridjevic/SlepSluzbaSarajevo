@@ -1,10 +1,16 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Check } from "lucide-react";
+import { siteConfig } from "@/lib/siteConfig";
+
+// Cijena po kilometru za putnička vozila iz siteConfig / Per-km rate from siteConfig
+const putnickoRatePerKm = siteConfig.pricing.vehicles.putnicko.ratePerKm
+  .toString()
+  .replace(".", ",");
 
 const pricingPackages = [
   {
     title: "Transport putničkih vozila",
-    price: "Cijena zavisi prema relaciji i intervenciji ",
+    price: `od ${putnickoRatePerKm} KM/km`,
     description: "Sarajevo i teritorija BiH",
     features: [
       "Brz dolazak na lokaciju (20-30 min)",

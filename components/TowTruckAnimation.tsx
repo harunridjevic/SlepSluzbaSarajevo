@@ -2,17 +2,15 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
-
-// ─── Edit this to add text below the truck ────────────────────────────────────
-// Leave as "" to show nothing (same behaviour as the original).
-const SUB_TEXT = "24/7 Pomoć na cesti";
-// ─────────────────────────────────────────────────────────────────────────────
+import { siteConfig } from "@/lib/siteConfig";
 
 interface TowTruckAnimationProps {
   subText?: string;
 }
 
-const TowTruckAnimation = ({ subText = SUB_TEXT }: TowTruckAnimationProps) => {
+// Tekst ispod kamiona dolazi iz lib/siteConfig.ts (content.towTruckSubText).
+// The text below the truck comes from lib/siteConfig.ts.
+const TowTruckAnimation = ({ subText = siteConfig.content.towTruckSubText }: TowTruckAnimationProps) => {
   const [show, setShow] = useState(true);
 
   useEffect(() => {
