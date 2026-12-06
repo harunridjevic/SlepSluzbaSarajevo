@@ -51,7 +51,7 @@ export const siteConfig = {
     vehicles: {
       putnicko: {
         label: "Putničko vozilo",
-        ratePerKm: 2.5,
+        ratePerKm: 2.8,
         minPriceKm: 50,
       },
       "teretno-mali": {
